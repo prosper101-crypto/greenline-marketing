@@ -1,23 +1,23 @@
 # Greenline Marketing website
 
-A responsive Node.js website with marketing pages, customer registration/sign-in, enquiry storage, and a protected admin dashboard.
+A Node.js website with customer registration/sign-in, enquiries, and an admin dashboard. PostgreSQL stores customer and enquiry records; PostgreSQL-backed sessions keep logins persistent across restarts.
 
 ## Requirements
 - Node.js 20 or newer
-- Internet connection for initial package installation
+- PostgreSQL database (Neon is supported)
 
-## Run on Windows
-1. Copy `.env.example` to `.env` and edit the values. Set a long random `SESSION_SECRET` and a strong unique `ADMIN_PASSWORD`.
-2. Run `npm.cmd install` then `npm.cmd start`.
-3. Open http://localhost:3000.
+## Run locally on Windows
+1. Copy `.env.example` to `.env`.
+2. Put your PostgreSQL connection string in `DATABASE_URL`. Keep `.env` private and never commit it.
+3. Set a random `SESSION_SECRET` (at least 32 characters), plus a strong `ADMIN_EMAIL` and `ADMIN_PASSWORD`.
+4. Run `npm.cmd install` then `npm.cmd start`.
+5. Open http://localhost:3000 and check http://localhost:3000/api/health.
 
-## Customer accounts
-Passwords are hashed before storage. Customer details and enquiries are stored locally in `greenline-data.json`. Keep this file private and back it up securely. This JSON-file storage is for local testing and is not suitable for a multi-instance production deployment.
+## Database
+The app expects `customers`, `enquiries`, and `session` tables in the configured database. Customer passwords are hashed with bcrypt. The `admin_accounts` table is reserved; current admin credentials are configured with environment variables.
 
 ## Admin access
-Open `/#admin`. WhatsApp verification requires Meta WhatsApp Business Cloud API credentials and an approved template. A personal WhatsApp account cannot send Cloud API template messages.
+Open `/#admin`. Admin login requires `ADMIN_EMAIL` and `ADMIN_PASSWORD`, followed by WhatsApp Business Cloud API OTP delivery. A personal WhatsApp account cannot send Cloud API template messages. Configure an approved template and the WhatsApp environment variables.
 
-## Before going live
-This is a starter implementation. Do not collect real customer information until production storage is configured with a persistent database, secure session storage, HTTPS, backups, rate limiting, CSRF protection, email verification, password recovery, and privacy/terms notices. Configure all secrets as hosting environment variables; never commit `.env` or customer data. Sample service descriptions are placeholders and should be edited to reflect your actual services.
-
-The WhatsApp contact link is set to +234 911 478 7082.
+## Production
+Use HTTPS, strong unique secrets, backups, CSRF protection, email verification, password recovery, privacy/terms notices, and monitoring before collecting real customer data. Store credentials only in hosting environment settings. Never commit `.env`, database connection strings, or customer data.
