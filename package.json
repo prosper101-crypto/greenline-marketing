@@ -1,8 +1,8 @@
 {
   "name": "greenline-marketing",
-  "version": "1.1.0",
+  "version": "1.0.0",
   "private": true,
-  "description": "Greenline Marketing website backed by PostgreSQL",
+  "description": "Greenline Marketing website using a simple local JSON data store (no native database build required)",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
@@ -12,13 +12,15 @@
     "node": ">=20"
   },
   "dependencies": {
+    "@netlify/server": "^0.2.1",
     "bcryptjs": "^2.4.3",
     "connect-pg-simple": "^10.0.0",
     "dotenv": "^16.4.7",
     "express": "^4.21.2",
-    "express-rate-limit": "^7.5.0",
+    "express-rate-limit": "^8.7.6",
     "express-session": "^1.18.1",
     "helmet": "^8.0.0",
-    "pg": "^8.16.3"
+    "nodemailer": "^10.6.7",
+    "pg": "^8.23.1"
   }
 }

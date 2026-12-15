@@ -1,4 +1,4 @@
-require("dotenv").config();
+﻿require("dotenv").config();
 const express = require("express");
 const session = require("express-session");
 const PgSession = require("connect-pg-simple")(session);
@@ -8,7 +8,7 @@ const bcrypt = require("bcryptjs");
 const crypto = require("crypto");
 const rateLimit = require("express-rate-limit");
 const path = require("path");
-
+const nodemailer = require("nodemailer");
 const app = express();
 const isProduction = process.env.NODE_ENV === "production";
 if (isProduction && (!process.env.DATABASE_URL || !process.env.SESSION_SECRET || process.env.SESSION_SECRET.length < 32)) {
@@ -99,22 +99,39 @@ app.post("/api/enquiry", async (req, res) => {
   catch (error) { console.error("Enquiry error:", error); res.status(500).json({ error: "Could not save your enquiry. Please try again." }); }
 });
 
-async function sendWhatsAppOtp(code) {
-  const token = process.env.WHATSAPP_TOKEN, phoneId = process.env.WHATSAPP_PHONE_NUMBER_ID, to = process.env.WHATSAPP_ADMIN_NUMBER;
-  if (!token || !phoneId || !to) throw new Error("WhatsApp Business API is not configured. Add its credentials in your hosting environment settings.");
-  const response = await fetch("https://graph.facebook.com/v21.0/" + phoneId + "/messages", {
-    method: "POST", headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
-    body: JSON.stringify({ messaging_product: "whatsapp", to, type: "template", template: { name: process.env.WHATSAPP_TEMPLATE_NAME || "greenline_admin_otp", language: { code: process.env.WHATSAPP_TEMPLATE_LANGUAGE || "en" }, components: [{ type: "body", parameters: [{ type: "text", text: code }] }] } })
-  });
-  if (!response.ok) { console.error("WhatsApp API response:", await response.text()); throw new Error("WhatsApp could not send the verification code. Check the API credentials and approved template."); }
-}
+async function sendEmailOtp(code) {
+  const email = process.env.SMTP_USER;
+  const password = process.env.SMTP_PASS;
+  const adminEmail = process.env.ADMIN_EMAIL;
 
+  if (!email || !password || !adminEmail) {
+    throw new Error("Gmail settings are missing from the .env file.");
+  }
+
+  const transporter = nodemailer.createTransport({
+    host: process.env.SMTP_HOST || "smtp.gmail.com",
+    port: Number(process.env.SMTP_PORT || 465),
+    secure: process.env.SMTP_SECURE !== "false",
+    auth: {
+      user: email,
+      pass: password.replace(/\s/g, "")
+    }
+  });
+
+  await transporter.sendMail({
+    from: `"Greenline Marketing" <${email}>`,
+    to: adminEmail,
+    subject: "Greenline Marketing Admin Verification Code",
+    text: `Your admin verification code is ${code}. It expires in 5 minutes. Do not share this code.`,
+    html: `<h2>Greenline Marketing</h2><p>Your admin verification code is:</p><h1>${code}</h1><p>This code expires in 5 minutes. Do not share it.</p>`
+  });
+}
 app.post("/api/admin/request-code", authLimiter, async (req, res) => {
   const email = clean(req.body.email).toLowerCase(), password = String(req.body.password || "");
   const configuredEmail = clean(process.env.ADMIN_EMAIL).toLowerCase(), configuredPassword = String(process.env.ADMIN_PASSWORD || "");
   if (!configuredEmail || !configuredPassword || email !== configuredEmail || password !== configuredPassword) return res.status(401).json({ error: "Admin email or password is incorrect." });
   const code = String(crypto.randomInt(100000, 1000000)); req.session.adminOtp = { code, expires: Date.now() + 5 * 60 * 1000 };
-  try { await sendWhatsAppOtp(code); res.json({ message: "Verification code sent to the configured admin WhatsApp number." }); }
+  try { await sendEmailOtp(code); res.json({ message: "Verification code sent to your admin email." }); }
   catch (error) { delete req.session.adminOtp; res.status(503).json({ error: error.message }); }
 });
 
@@ -141,3 +158,4 @@ const port = Number(process.env.PORT) || 3000;
 const server = app.listen(port, "0.0.0.0", () => console.log("Greenline Marketing listening on port " + port));
 async function shutdown() { server.close(async () => { await pool.end(); process.exit(0); }); }
 process.on("SIGTERM", shutdown); process.on("SIGINT", shutdown);
+

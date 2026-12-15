@@ -1,7 +1,7 @@
 node_modules/
 .env
-greenline-data.json
-greenline-data.json.tmp
 *.sqlite
 *.sqlite-shm
 *.sqlite-wal
+greenline-data.json
+.netlify/
