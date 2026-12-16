@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social Media | Greenline Marketing</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f8f3;color:#193b2b}
+header{padding:22px 7%;background:#123d2b;color:white;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:22px;font-weight:bold;letter-spacing:1px}
+header a{color:white;text-decoration:none}
+main{max-width:850px;margin:55px auto;padding:0 20px}
+.eyebrow{color:#43865c;font-weight:bold;letter-spacing:2px;font-size:12px}
+h1{font-size:clamp(34px,6vw,55px);margin:15px 0}
+.intro{font-size:18px;line-height:1.7;color:#52685b}
+.panel{background:white;padding:30px;border-radius:16px;margin-top:35px;box-shadow:0 8px 30px #173b2b12}
+label{display:block;font-weight:bold;margin:20px 0 8px}
+input,textarea,select{width:100%;padding:14px;border:1px solid #ccd8ce;border-radius:8px;font-size:16px}
+textarea{min-height:100px;resize:vertical}
+button{margin-top:25px;padding:16px 24px;border:0;border-radius:8px;background:#17643e;color:white;font-size:16px;font-weight:bold;cursor:pointer;width:100%}
+button:hover{background:#10482c}
+#result{display:none;background:#edf6ee;padding:25px;border-radius:12px;margin-top:25px;line-height:1.7}
+footer{text-align:center;padding:30px;color:#718276}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">GREENLINE MARKETING</div>
+<a href="index.html">← Back to Home</a>
+</header>
+
+<main>
+<div class="eyebrow">OUR SOCIAL MEDIA SERVICE</div>
+<h1>Let's make your brand stand out on social media.</h1>
+<p class="intro">Social media can help your business connect with customers, build trust and attract new opportunities. Tell us about your business and your goals to receive practical recommendations for improving your social media presence.</p>
+
+<div class="panel">
+<h2>Tell us about your business</h2>
+<form id="socialForm">
+<label for="business">What is your business name?</label>
+<input id="business" required placeholder="Enter your business name">
+
+<label for="industry">What does your business do?</label>
+<input id="industry" required placeholder="e.g. Fashion, food, technology">
+
+<label for="audience">Who do you want to reach?</label>
+<textarea id="audience" required placeholder="Describe your ideal customers"></textarea>
+
+<label for="platform">Which social media platform interests you most?</label>
+<select id="platform" required>
+<option value="">Choose a platform</option>
+<option>Instagram</option>
+<option>Facebook</option>
+<option>TikTok</option>
+<option>LinkedIn</option>
+<option>X (Twitter)</option>
+<option>Multiple platforms</option>
+</select>
+
+<label for="goal">What do you want to achieve?</label>
+<select id="goal" required>
+<option value="">Choose your main goal</option>
+<option>Get more followers</option>
+<option>Increase engagement</option>
+<option>Attract more customers</option>
+<option>Increase sales</option>
+<option>Build brand awareness</option>
+</select>
+
+<label for="challenge">What is your biggest social media challenge?</label>
+<textarea id="challenge" placeholder="Tell us what is difficult right now"></textarea>
+
+<button type="submit">Generate My Social Media Plan ↗</button>
+</form>
+
+<div id="result" aria-live="polite"></div>
+</div>
+</main>
+
+<footer>© Greenline Marketing. Helping businesses grow with purpose.</footer>
+
+<script>
+document.getElementById("socialForm").addEventListener("submit",function(event){
+event.preventDefault();
+
+const business=document.getElementById("business").value.trim();
+const industry=document.getElementById("industry").value.trim();
+const audience=document.getElementById("audience").value.trim();
+const platform=document.getElementById("platform").value;
+const goal=document.getElementById("goal").value;
+const challenge=document.getElementById("challenge").value.trim();
+
+const result=document.getElementById("result");
+result.style.display="block";
+result.innerHTML=`
+<h2>Your starter social media plan for ${escapeHTML(business)}</h2>
+<p><strong>Business:</strong> ${escapeHTML(industry)}</p>
+<p><strong>Target audience:</strong> ${escapeHTML(audience)}</p>
+<p><strong>Preferred platform:</strong> ${escapeHTML(platform)}</p>
+<p><strong>Main goal:</strong> ${escapeHTML(goal)}</p>
+<h3>Recommended starting actions</h3>
+<ul>
+<li>Make sure your profile clearly explains what ${escapeHTML(business)} offers and how customers can contact you.</li>
+<li>Share useful content that answers questions your target audience has.</li>
+<li>Use clear photos, videos and consistent branding to make your posts recognizable.</li>
+<li>Respond to comments and messages to build relationships with potential customers.</li>
+<li>Review engagement, enquiries and sales regularly to identify which content works best.</li>
+</ul>
+<p><strong>Challenge to address:</strong> ${escapeHTML(challenge || "Review your current social media activity to identify opportunities for improvement.")}</p>
+<p><strong>Next step:</strong> Create a simple 30-day content calendar and track your progress each week.</p>
+<p><em>This is an initial starter recommendation, not yet an AI-generated or professionally researched social media plan.</em></p>
+`;
+result.scrollIntoView({behavior:"smooth"});
+});
+
+function escapeHTML(value){
+return value.replace(/[&<>"']/g,function(char){
+return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char];
+});
+}
+</script>
+</body>
+</html>

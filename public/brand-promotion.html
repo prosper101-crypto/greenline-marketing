@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brand Promotion | Greenline Marketing</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f8f3;color:#193b2b}
+header{padding:22px 7%;background:#123d2b;color:white;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:22px;font-weight:bold;letter-spacing:1px}
+header a{color:white;text-decoration:none}
+main{max-width:850px;margin:55px auto;padding:0 20px}
+.eyebrow{color:#43865c;font-weight:bold;letter-spacing:2px;font-size:12px}
+h1{font-size:clamp(34px,6vw,55px);margin:15px 0}
+.intro{font-size:18px;line-height:1.7;color:#52685b}
+.panel{background:white;padding:30px;border-radius:16px;margin-top:35px;box-shadow:0 8px 30px #173b2b12}
+label{display:block;font-weight:bold;margin:20px 0 8px}
+input,textarea,select{width:100%;padding:14px;border:1px solid #ccd8ce;border-radius:8px;font-size:16px}
+textarea{min-height:100px;resize:vertical}
+button{margin-top:25px;padding:16px 24px;border:0;border-radius:8px;background:#17643e;color:white;font-size:16px;font-weight:bold;cursor:pointer;width:100%}
+button:hover{background:#10482c}
+#result{display:none;background:#edf6ee;padding:25px;border-radius:12px;margin-top:25px;line-height:1.7}
+footer{text-align:center;padding:30px;color:#718276}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">GREENLINE MARKETING</div>
+<a href="index.html">← Back to Home</a>
+</header>
+
+<main>
+<div class="eyebrow">OUR BRAND PROMOTION SERVICE</div>
+<h1>Let's put your brand in front of more people.</h1>
+<p class="intro">Strong brand promotion helps people discover your business, understand what makes it special and remember it when they are ready to buy. Tell us about your brand and your goals to receive practical promotion recommendations.</p>
+
+<div class="panel">
+<h2>Tell us about your brand</h2>
+<form id="promotionForm">
+<label for="business">What is your business or brand name?</label>
+<input id="business" required placeholder="Enter your brand name">
+
+<label for="industry">What products or services do you offer?</label>
+<input id="industry" required placeholder="e.g. Fashion, food, technology">
+
+<label for="audience">Who are your ideal customers?</label>
+<textarea id="audience" required placeholder="Describe the people you want to attract"></textarea>
+
+<label for="goal">What is your main promotion goal?</label>
+<select id="goal" required>
+<option value="">Choose your main goal</option>
+<option>Increase brand awareness</option>
+<option>Launch a new product</option>
+<option>Attract new customers</option>
+<option>Increase sales</option>
+<option>Promote a special offer</option>
+</select>
+
+<label for="budget">What is your approximate promotion budget?</label>
+<select id="budget" required>
+<option value="">Choose your budget</option>
+<option>Under ₦50,000</option>
+<option>₦50,000 – ₦100,000</option>
+<option>₦100,000 – ₦300,000</option>
+<option>₦300,000 – ₦500,000</option>
+<option>Above ₦500,000</option>
+<option>Not decided yet</option>
+</select>
+
+<label for="challenge">What is your biggest promotion challenge?</label>
+<textarea id="challenge" placeholder="Tell us what is difficult right now"></textarea>
+
+<button type="submit">Generate My Brand Promotion Plan ↗</button>
+</form>
+
+<div id="result" aria-live="polite"></div>
+</div>
+</main>
+
+<footer>© Greenline Marketing. Helping businesses grow with purpose.</footer>
+
+<script>
+document.getElementById("promotionForm").addEventListener("submit",function(event){
+event.preventDefault();
+
+const business=document.getElementById("business").value.trim();
+const industry=document.getElementById("industry").value.trim();
+const audience=document.getElementById("audience").value.trim();
+const goal=document.getElementById("goal").value;
+const budget=document.getElementById("budget").value;
+const challenge=document.getElementById("challenge").value.trim();
+
+const result=document.getElementById("result");
+result.style.display="block";
+result.innerHTML=`
+<h2>Your starter brand promotion plan for ${escapeHTML(business)}</h2>
+<p><strong>Products or services:</strong> ${escapeHTML(industry)}</p>
+<p><strong>Target customers:</strong> ${escapeHTML(audience)}</p>
+<p><strong>Promotion goal:</strong> ${escapeHTML(goal)}</p>
+<p><strong>Approximate budget:</strong> ${escapeHTML(budget)}</p>
+<h3>Recommended starting actions</h3>
+<ul>
+<li>Develop a clear message explaining what makes ${escapeHTML(business)} different from competitors.</li>
+<li>Use consistent brand colours, images and messaging across your promotional materials.</li>
+<li>Choose promotional channels that your target customers regularly use.</li>
+<li>Create a campaign with a clear offer and a simple call to action.</li>
+<li>Track enquiries, customer responses and sales to measure campaign performance.</li>
+</ul>
+<p><strong>Challenge to address:</strong> ${escapeHTML(challenge || "Review your current promotional activities to identify opportunities for improvement.")}</p>
+<p><strong>Next step:</strong> Prepare a 30-day promotion calendar and review the results every week.</p>
+<p><em>This is an initial starter recommendation, not yet an AI-generated or professionally researched promotion plan.</em></p>
+`;
+result.scrollIntoView({behavior:"smooth"});
+});
+
+function escapeHTML(value){
+return value.replace(/[&<>"']/g,function(char){
+return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char];
+});
+}
+</script>
+</body>
+</html>
